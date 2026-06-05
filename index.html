@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI CORE 987987 // FINAL SYSTEM</title>
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+background:radial-gradient(circle at center,#02040a,#000);
+font-family:Arial,sans-serif;
+color:#00ffcc;
+}
+
+/* MATRIX BACKGROUND */
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:0;
+}
+
+/* MAIN HUD */
+.hud{
+position:relative;
+z-index:2;
+width:86%;
+margin:3vh auto;
+padding:20px;
+border-radius:18px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(18px);
+border:1px solid rgba(0,255,200,0.25);
+box-shadow:0 0 90px rgba(0,255,200,0.12);
+text-align:center;
+transition:0.2s;
+}
+
+h1{
+font-size:28px;
+text-shadow:0 0 20px #00ffd5;
+}
+
+button{
+margin:5px;
+padding:12px 14px;
+border:none;
+cursor:pointer;
+border-radius:10px;
+font-size:13px;
+color:black;
+background:linear-gradient(270deg,#00ffd5,#0066ff,#00ff88);
+background-size:600% 600%;
+animation:grad 5s ease infinite;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 0 18px #00ffcc;
+}
+
+@keyframes grad{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.status{
+margin-top:10px;
+font-size:17px;
+color:#00ff88;
+text-shadow:0 0 10px #00ff88;
+}
+
+.chat{
+margin-top:10px;
+height:150px;
+overflow:auto;
+background:rgba(0,0,0,0.45);
+padding:10px;
+border-radius:10px;
+font-size:12px;
+text-align:left;
+border:1px solid rgba(0,255,200,0.12);
+}
+
+input{
+width:65%;
+padding:10px;
+border:none;
+border-radius:8px;
+margin-top:10px;
+outline:none;
+background:rgba(255,255,255,0.08);
+color:#00ffcc;
+}
+
+.small{
+font-size:11px;
+opacity:0.5;
+margin-top:8px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="hud">
+<h1>AI REAL ROBOT PROJEKT // CORE 987987</h1>
+<p>FINAL NEURAL OPERATING SYSTEM</p>
+
+<button onclick="boot()">BOOT</button>
+<button onclick="voiceOn()">VOICE ON</button>
+<button onclick="voiceOff()">VOICE OFF</button>
+<button onclick="reset()">RESET</button>
+
+<div class="status" id="status">SYSTEM: OFFLINE</div>
+
+<div class="chat" id="chat"></div>
+
+<input id="input" placeholder="command..." />
+<button onclick="send()">SEND</button>
+
+<div class="small">NEURAL CORE • MATRIX ENGINE • OS SIMULATION</div>
+</div>
+
+<script>
+
+// ================= MATRIX =================
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+const chars="AI987CORENEURALROBOTFUTUREMATRIX";
+const letters=chars.split("");
+
+const size=14;
+const cols=canvas.width/size;
+const drops=Array.from({length:cols}).map(()=>1);
+
+function draw(){
+ctx.fillStyle="rgba(0,0,0,0.06)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#00ffcc";
+ctx.font=size+"px monospace";
+
+for(let i=0;i<drops.length;i++){
+let t=letters[Math.floor(Math.random()*letters.length)];
+ctx.fillText(t,i*size,drops[i]*size);
+
+if(drops[i]*size>canvas.height && Math.random()>0.975)
+drops[i]=0;
+
+drops[i]++;
+}
+}
+setInterval(draw,33);
+
+// ================= HUD 3D =================
+document.addEventListener("mousemove",(e)=>{
+let x=(innerWidth/2-e.pageX)/45;
+let y=(innerHeight/2-e.pageY)/45;
+document.querySelector(".hud").style.transform=
+`rotateY(${x}deg) rotateX(${y}deg)`;
+});
+
+// ================= CORE STATE =================
+let voice=false;
+let rec;
+
+// ================= SYSTEM =================
+function boot(){
+log("CORE ONLINE");
+speak("Core activated");
+setStatus("ONLINE");
+}
+
+function reset(){
+chat.innerHTML="";
+setStatus("RESET DONE");
+}
+
+function setStatus(t){
+document.getElementById("status").innerText="SYSTEM: "+t;
+}
+
+// ================= AI ENGINE =================
+function ai(t){
+t=t.toLowerCase();
+
+if(t.includes("привет")) return "Core online.";
+if(t.includes("кто")) return "Neural simulation system.";
+if(t.includes("робот")) return "Robotics modules active.";
+if(t.includes("будущее")) return "Future computation running.";
+
+return "Request processed.";
+}
+
+// ================= CHAT =================
+function send(){
+let i=document.getElementById("input");
+if(!i.value) return;
+
+log("YOU: "+i.value);
+let r=ai(i.value);
+log("CORE: "+r);
+speak(r);
+i.value="";
+}
+
+function log(m){
+let c=document.getElementById("chat");
+c.innerHTML+=m+"<br>";
+c.scrollTop=c.scrollHeight;
+}
+
+// ================= VOICE =================
+function voiceOn(){
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+rec=new SR();
+rec.lang="ru-RU";
+
+rec.onresult=(e)=>{
+let text=e.results[0][0].transcript;
+log("VOICE: "+text);
+let r=ai(text);
+log("CORE: "+r);
+speak(r);
+};
+
+rec.start();
+voice=true;
+setStatus("VOICE ON");
+}
+
+function voiceOff(){
+if(rec)rec.stop();
+voice=false;
+setStatus("VOICE OFF");
+}
+
+// ================= SPEECH =================
+function speak(t){
+let u=new SpeechSynthesisUtterance(t);
+u.lang="ru-RU";
+speechSynthesis.speak(u);
+}
+
+// ================= TITLE =================
+setInterval(()=>{
+document.title="CORE 987987 | "+new Date().toLocaleTimeString();
+},1000);
+
+</script>
+
+</body>
+</html>
